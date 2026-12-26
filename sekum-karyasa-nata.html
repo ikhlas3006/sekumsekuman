@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SEKUM — Karyasa Nata</title>
+<meta name="claude:search" content="HP retro interaktif bernama SEKUM. Geser untuk membuka, lalu jelajahi program kerja biro SDK, RDA, dan Sekre Kabinet Karyasa Nata.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}html,body{height:100%}
+body{display:grid;place-items:center;background:radial-gradient(#4a5360,#15181d);font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;overflow:hidden}
+#phone{width:min(360px,96vw,52dvh);aspect-ratio:9/17.6;container-type:inline-size;position:relative}
+#body{position:absolute;inset:0;border-radius:15cqw;padding:13cqw 5cqw 19cqw;background:#0b0c0e;border:2cqw solid;border-color:#d9c9a3 #8d7c58 #6e6044 #bfae86;box-shadow:0 0 0 1px #3c3424,0 24px 50px #0009}
+#ear{position:absolute;top:5cqw;left:38%;width:24%;height:2.6cqw;border-radius:9px;background:repeating-linear-gradient(90deg,#555 0 2px,#111 2px 4px)}
+#home{position:absolute;bottom:3cqw;left:34%;width:32%;height:11cqw;border-radius:6cqw;border:1px solid #555;background:linear-gradient(#34373d,#08090a);color:#d9c9a3;font:bold 5cqw Georgia,serif;cursor:pointer}
+#screen{height:100%;overflow:hidden;position:relative;background:#000;font-size:4.2cqw;user-select:none}
+.bar{height:6cqw;display:flex;justify-content:space-between;align-items:center;padding:0 2cqw;font-size:3.4cqw;font-weight:bold;color:#fff;background:#000c}
+.page{position:absolute;inset:6cqw 0 0;display:flex;flex-direction:column;transition:transform .35s ease,opacity .35s}
+.off{transform:translateX(100%);visibility:hidden;transition:.35s}
+.wall{background:radial-gradient(circle at 30% 25%,#2f7f8f,transparent 55%),radial-gradient(circle at 80% 70%,#c9772f,transparent 50%),#101b2b}
+#lock{z-index:5;color:#fff;text-align:center;justify-content:space-between}
+#lock.open{transform:translateY(-105%);opacity:0;pointer-events:none}
+.glass{background:linear-gradient(#555a,#000a 50%,#000c);padding:4cqw}
+#clock{font-size:17cqw;font-weight:200}
+h1{font:bold 14cqw Georgia,serif;letter-spacing:.04em;text-shadow:0 3px 8px #000}
+#track{position:relative;height:14cqw;border-radius:4cqw;background:linear-gradient(#111,#333);border:1px solid #666;padding:1cqw}
+#track span{position:absolute;inset:0;display:grid;place-items:center;padding-left:14cqw;font-size:5cqw;color:transparent;background:linear-gradient(90deg,#666 35%,#fff 50%,#666 65%) 0/200%;-webkit-background-clip:text;background-clip:text;animation:s 2.5s linear infinite}
+@keyframes s{to{background-position:-200%}}
+#knob{position:relative;width:20cqw;height:100%;border-radius:3cqw;border:0;background:linear-gradient(#ffe2a8,#e9a23b 50%,#c47a12 51%,#e8a94a);font-size:7cqw;color:#5a3400;touch-action:none;cursor:grab}
+.apps{display:flex;justify-content:space-around;padding:9cqw 3cqw}
+.app{background:none;border:0;color:#fff;font:bold 4cqw inherit;text-shadow:0 1px 3px #000;cursor:pointer}
+.ic{display:grid;place-items:center;width:20cqw;height:20cqw;margin-bottom:2cqw;border-radius:50% 22% 50% 22%;font:bold 9cqw Georgia,serif;position:relative;overflow:hidden;box-shadow:0 3px 6px #0009}
+.ic:after{content:"";position:absolute;inset:0 0 50%;background:linear-gradient(#fff9,#fff2)}
+.app:active .ic{filter:brightness(.6)}
+.dock{margin-top:auto;padding:4cqw;text-align:center;color:#fff;background:linear-gradient(#9aa3ad66,#2b3038cc);font:bold 3.6cqw Georgia,serif}
+.nav{display:grid;grid-template-columns:19cqw 1fr 19cqw;align-items:center;padding:2cqw;background:linear-gradient(#c3ccd8,#8795a9 50%,#73839a 51%,#8c9bb0);color:#fff;text-align:center;font-weight:bold;text-shadow:0 -1px #0007;border-bottom:1px solid #333}
+.nav button{font:bold 3.6cqw inherit;color:#fff;padding:2cqw;border-radius:2cqw;border:1px solid #3a4a63;background:linear-gradient(#8fa3c0,#4a6185 50%,#3b5479 51%,#526b91);cursor:pointer}
+.list{flex:1;overflow-y:auto;background:repeating-linear-gradient(90deg,#c9ced6 0 5px,#c3c8d1 5px 7px);padding:3cqw;color:#111}
+.desc{color:#3d4757;text-shadow:0 1px #fff;margin-bottom:3cqw;line-height:1.4}
+h2{font-size:4.2cqw;color:#48566b;text-shadow:0 1px #fff;margin:3cqw 2cqw 1.5cqw}
+.group{background:#fff;border:1px solid #9aa0a8;border-radius:3cqw;overflow:hidden}
+.row{display:flex;justify-content:space-between;gap:2cqw;width:100%;padding:3.4cqw;border:0;border-bottom:1px solid #ccc;background:#fff;font:bold 4.2cqw inherit;text-align:left;color:#111;cursor:pointer}
+.row:active{background:#2a6fd6;color:#fff}.row:last-child{border:0}
+.info{padding:3.4cqw;line-height:1.45;margin-bottom:3cqw}
+button:focus-visible{outline:3px solid #ffd27a}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<main id="phone"><div id="body"><div id="ear"></div>
+<div id="screen">
+<div class="bar"><span>▮▮▮ SEKUM</span><span id="t"></span><span>🔋</span></div>
+<section class="page wall" id="hm"><div class="apps" id="apps"></div><div class="dock">Sekretaris Umum<br>Kabinet Karyasa Nata</div></section>
+<section class="page off" id="bur"></section>
+<section class="page off" id="det"></section>
+<section class="page wall" id="lock"><div class="glass"><div id="clock"></div><div id="date"></div></div><h1>SEKUM</h1><div class="glass"><div id="track"><span>slide to open</span><button id="knob" aria-label="Geser atau tekan Enter untuk membuka">➜</button></div></div></section>
+</div><button id="home" aria-label="Tombol home">S</button></div></main>
+<script>
+const B={
+SDK:{n:"Sumber Daya Kabinet",c:"linear-gradient(#f4a259,#a8481c)",i:"♥",d:"Pengembangan kapasitas, penyelarasan visi, dan penjagaan kondisi internal pengurus BE Himasta.",k:{
+"Program Kerja":[["PDKT","Pembekalan Dasar Kepemimpinan Internal: perkenalan, bonding, dan pembekalan dasar kepemimpinan.","Awal kepengurusan"],["Penyolidan","Menyelaraskan visi, misi, nilai, dan budaya kabinet.","Awal periode"],["Quality Time","Ruang menampung keluh kesah pengurus. Obrolan personal dengan SDK dan bersifat rahasia.","Sekali tiap termin"],["Upgrading","Memacu motivasi dan menjawab keluh kesah dari Quality Time pertama lewat games dan kebersamaan.","Awal termin 2"],["Achievement Award","Apresiasi staff of the month dalam bentuk poster.","Tiap bulan"],["Rapot","Penilaian sekaligus apresiasi untuk semua pengurus BE.","Sekali tiap termin"],["Evaluasi MoU","Tindak lanjut bagi pengurus yang melanggar kesepakatan awal periode.","Sepanjang periode"]],
+"Non-Proker":[["Support System","Pendampingan grup biro/departemen."],["Wishing Time","Ucapan ulang tahun pengurus."],["Farewell","Ajang perpisahan dan apresiasi.","Akhir periode"]]}},
+RDA:{n:"Riset Data & Analisis",c:"linear-gradient(#53c4c9,#13606e)",i:"∿",d:"Pengelolaan basis data, survei evaluasi, dan integrasi informasi berbasis web.",k:{
+"Program Kerja":[["Database Himasta","Pengumpulan data warga Himasta; data non-privasi diintegrasikan ke website resmi."],["Database Pengurus BE Himasta","Pengumpulan data pengurus untuk website dan akun resmi Himasta."],["Data Magang dan Skripsi (Damri)","Menghimpun data magang dan skripsi mahasiswa tingkat akhir, dipublikasikan di website Himasta."],["Survey of Statistics (SoS)","Menjaring harapan dan evaluasi kinerja BE. Hasilnya dibagikan ke warga Himasta dalam bentuk booklet.","3 kali: awal, tengah, akhir"],["Website Himasta","Media terpusat yang mengintegrasikan data Himasta, melanjutkan website kepengurusan sebelumnya."]],
+"Non-Proker":[["PJ Departemen/Biro","Anggota RDA menjadi penanggung jawab kebutuhan data 1–2 departemen/biro."]]}},
+SEKRE:{n:"Kesekretariatan",c:"linear-gradient(#8fa8e8,#2c4486)",i:"✎",d:"Tata kelola administrasi, pengarsipan, penjadwalan, dan inventaris himpunan.",k:{
+"Program Kerja":[["Proposal dan LPJ","Rekapitulasi dan pengarsipan proposal serta LPJ seluruh kegiatan departemen/biro."],["Surat Masuk dan Keluar","Pencatatan nomor, tanggal, perihal, lampiran, dan tujuan, serta pengarsipan softfile maupun hardfile."],["Notulensi, Absensi Rapat, dan LKB","Pengumpulan dan rekapitulasi berkala untuk memantau progres proker.","Tiap bulan"],["Organigram dan Sertifikat BE","Menyusun struktur kepengurusan dan mengelola sertifikat pengurus."],["Timeline Himasta","Memperbarui dan mempublikasikan jadwal proker BE, LK, dan UKM."],["Inventaris Ruang Himpunan","Pendataan, pengelolaan, dan pencatatan peminjaman barang."],["Piket Ruang Himpunan","Jadwal piket untuk menjaga kebersihan, bergilir antardepartemen.","Sebulan sekali"]]}}};
+const $=i=>document.getElementById(i),bur=$("bur"),det=$("det"),lock=$("lock");
+const nav=(t,b)=>`<div class="nav"><button data-back>${b}</button><span>${t}</span></div>`;
+$("apps").innerHTML=Object.entries(B).map(([k,v])=>`<button class="app" data-app="${k}"><span class="ic" style="background:${v.c}">${v.i}</span>${k}</button>`).join("");
+let cur;
+function openApp(k){cur=k;const v=B[k];bur.innerHTML=nav(k,"Home")+`<div class="list"><h2>${v.n}</h2><p class="desc">${v.d}</p>`+Object.entries(v.k).map(([g,l])=>`<h2>${g}</h2><div class="group">${l.map((p,i)=>`<button class="row" data-g="${g}" data-i="${i}"><span>${p[0]}</span><span>›</span></button>`).join("")}</div>`).join("")+`</div>`;bur.classList.remove("off")}
+function openP(g,i){const [n,d,w]=B[cur].k[g][i];det.innerHTML=nav("Detail",cur)+`<div class="list"><h2>${n}</h2><div class="group info">${d}</div>${w?`<h2>Waktu</h2><div class="group info">${w}</div>`:""}<h2>Kategori</h2><div class="group info">${g}, ${B[cur].n}</div></div>`;det.classList.remove("off")}
+$("screen").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.app)openApp(b.dataset.app);else if(b.dataset.g)openP(b.dataset.g,b.dataset.i);else if("back"in b.dataset)b.closest(".page").classList.add("off")};
+$("home").onclick=()=>{det.classList.add("off");bur.classList.add("off")};
+const k=$("knob");let x0=null,dx=0;
+const max=()=>$("track").clientWidth-k.offsetWidth-8;
+k.onpointerdown=e=>{x0=e.clientX;k.setPointerCapture(e.pointerId);k.style.transition="none"};
+k.onpointermove=e=>{if(x0===null)return;dx=Math.max(0,Math.min(max(),e.clientX-x0));k.style.transform=`translateX(${dx}px)`};
+k.onpointerup=k.onpointercancel=()=>{x0=null;k.style.transition=".3s";if(dx>max()*.85)lock.classList.add("open");k.style.transform="";dx=0};
+k.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();lock.classList.add("open")}};
+function tick(){const d=new Date(),t=d.toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit"});$("t").textContent=$("clock").textContent=t;$("date").textContent=d.toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long"})}
+tick();setInterval(tick,5000);
+</script></body></html>
